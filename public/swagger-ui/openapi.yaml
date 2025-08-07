@@ -1,0 +1,1578 @@
+openapi: 3.0.0
+info:
+  title: 吃号代理
+  version: '1.0'
+paths:
+  /adminapi/agency/list:
+    get:
+      tags:
+        - 代理
+      summary: 代理列表
+      description: 代理列表
+      operationId: 8e430f31b977e7d7a19bcb895d7515e4
+      parameters:
+        -
+          name: level
+          in: query
+          description: '1:分公司2:子公司3:合伙人'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页容量
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/adminapi/agency/:id/info':
+    get:
+      tags:
+        - 代理
+      summary: 代理详情
+      description: 代理详情
+      operationId: 6b522a11c14202c893714106c203e988
+      parameters:
+        -
+          name: id
+          in: path
+          description: ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/update:
+    post:
+      tags:
+        - 代理
+      summary: 更新或新增代理
+      description: 更新或新增代理
+      operationId: 27206dcd4926a8f3915e2e950b4341eb
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - level
+                - initiator
+                - status
+                - uid
+                - parent_id
+                - province
+                - city
+                - phone
+              properties:
+                name:
+                  description: 代理名称
+                  type: string
+                level:
+                  description: 代理等级
+                  type: integer
+                initiator:
+                  description: 是否发起人
+                  type: integer
+                status:
+                  description: '1:正常0:禁用'
+                  type: integer
+                uid:
+                  description: UID
+                  type: integer
+                parent_id:
+                  description: 父ID
+                  type: integer
+                province:
+                  description: 省ID
+                  type: string
+                city:
+                  description: 市ID
+                  type: string
+                phone:
+                  description: 联系电话
+                  type: string
+                id:
+                  description: ID
+                  type: integer
+              type: object
+      responses:
+        '200':
+          description: successful
+  '/adminapi/agency/:id/subs':
+    get:
+      tags:
+        - 代理
+      summary: 下级代理
+      description: 下级代理
+      operationId: 6909d7e508bf686ac0b5937d09ba8b10
+      parameters:
+        -
+          name: id
+          in: path
+          description: ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/manager/list:
+    get:
+      tags:
+        - 管理层
+      summary: 管理层列表
+      description: 管理层列表
+      operationId: 9faa2f87480643834a9492b3407e7755
+      parameters:
+        -
+          name: manager_level
+          in: query
+          description: '1:副总 2:总监'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/manager/update:
+    post:
+      tags:
+        - 管理层
+      summary: 更新或新增管理层
+      description: 更新或新增管理层
+      operationId: 6e8aed25f3a0c92083baa6f2f9c896c5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - uid
+                - manager_level
+                - phone
+              properties:
+                name:
+                  description: 名称
+                  type: string
+                uid:
+                  description: UID
+                  type: integer
+                manager_level:
+                  description: '1:副总经理 2:总监'
+                  type: integer
+                phone:
+                  description: 联系电话
+                  type: integer
+                parent_id:
+                  description: 上级ID
+                  type: integer
+                level:
+                  description: '1:庄主  0或null代表不是庄主'
+                  type: integer
+                province:
+                  description: 省ID
+                  type: string
+                id:
+                  description: 'ID  有ID则更新'
+                  type: integer
+              type: object
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/application/list:
+    get:
+      tags:
+        - 代理
+      summary: 代理申请列表，管理后台
+      description: 代理申请列表，管理后台
+      operationId: c69d065bf673c7995cfbe27fec9d1d4b
+      parameters:
+        -
+          name: name
+          in: query
+          description: 申请名称模糊查询
+          required: false
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/application/approve:
+    post:
+      tags:
+        - 代理
+      summary: 审核申请，管理后台
+      description: 审核申请，管理后台
+      operationId: 8ca2586f5113540d02e3cfcc3a291ea2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - id
+                - approval
+              properties:
+                id:
+                  description: 申请ID
+                  type: integer
+                approval:
+                  description: '1:通过 2:驳回'
+                  type: integer
+                reject_reason:
+                  description: 驳回理由
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  '/adminapi/agency/application/:id/info':
+    get:
+      tags:
+        - 代理
+      summary: 代理申请详情，管理后台
+      description: 代理申请详情，管理后台
+      operationId: aaabad25ca618c3a221d4e344b336e71
+      parameters:
+        -
+          name: id
+          in: path
+          description: 申请ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/coin/log:
+    get:
+      tags:
+        - 代理
+      summary: 金币对账记录
+      description: 金币对账记录
+      operationId: a2a7874d79ba0a47a1c3731549b54f3a
+      parameters:
+        -
+          name: agency_id
+          in: query
+          description: 代理ID
+          required: false
+          schema:
+            type: integer
+        -
+          name: date_from
+          in: query
+          description: 起始时间
+          required: false
+          schema:
+            type: string
+        -
+          name: date_to
+          in: query
+          description: 结束时间
+          required: false
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页容
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/adminapi/agency/:id/generate/consumerUrl':
+    get:
+      tags:
+        - 代理-消费者
+      summary: 生成绑定消费者二维码
+      description: 生成绑定消费者二维码
+      operationId: 62a0a4cc5bfca4027d497ff4b2fdb0eb
+      parameters:
+        -
+          name: id
+          in: path
+          description: 代理ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/purchaselog/list:
+    get:
+      tags:
+        - 代理
+      summary: 交易记录
+      description: 交易记录
+      operationId: b9b6e6258a5645864210ba18921b4417
+      parameters:
+        -
+          name: level
+          in: query
+          description: 代理等级
+          required: false
+          schema:
+            type: integer
+        -
+          name: maganer_level
+          in: query
+          description: 管理等级
+          required: false
+          schema:
+            type: integer
+        -
+          name: from_date
+          in: query
+          description: 开始时间
+          required: false
+          schema:
+            type: integer
+        -
+          name: to_date
+          in: query
+          description: 结束时间
+          required: false
+          schema:
+            type: integer
+        -
+          name: type
+          in: query
+          description: '1:购买 2:退还'
+          required: false
+          schema:
+            type: integer
+        -
+          name: order_id
+          in: query
+          description: 订单ID-WX开头
+          required: false
+          schema:
+            type: string
+        -
+          name: share_uid
+          in: query
+          description: 分润人的UID
+          required: false
+          schema:
+            type: int
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /adminapi/agency/score/log:
+    get:
+      tags:
+        - 代理
+      summary: 积分记录
+      description: 积分记录
+      operationId: f5c2df3258f66b5d826b691b53dc4514
+      parameters:
+        -
+          name: agency_id
+          in: query
+          description: 代理ID
+          required: false
+          schema:
+            type: integer
+        -
+          name: date_from
+          in: query
+          description: 起始时间
+          required: false
+          schema:
+            type: string
+        -
+          name: date_to
+          in: query
+          description: 结束时间
+          required: false
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页容
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/upload/pic:
+    post:
+      tags:
+        - 公共
+      summary: 上传图片
+      description: 上传图片
+      operationId: 3cfdb6fdf5f69c42796fc4c93b0e2ff1
+      requestBody:
+        content:
+          image/jpeg:
+            schema:
+              required:
+                - file
+              properties:
+                file:
+                  description: 图片
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency_status:
+    get:
+      tags:
+        - 公共
+      summary: 查看用户的代理状态
+      description: 查看用户的代理状态
+      operationId: 4715843fa74c3442cf33cf54be9bc143
+      parameters:
+        -
+          name: uid
+          in: query
+          description: UID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/dict/:name':
+    get:
+      tags:
+        - 公共
+      summary: 查看字典列表
+      description: 查看字典列表
+      operationId: 82a9ed212042a4ac0fc89a0cc3ddd238
+      parameters:
+        -
+          name: name
+          in: path
+          description: 字典值
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful
+  /api/agency/application/list:
+    get:
+      tags:
+        - 代理
+      summary: 代理申请列表
+      description: 代理申请列表
+      operationId: 85242fdda636076c0da5595a3713e3db
+      parameters:
+        -
+          name: name
+          in: query
+          description: 申请名称模糊查询
+          required: false
+          schema:
+            type: string
+        -
+          name: uid
+          in: query
+          description: UID
+          required: false
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/application/approve:
+    post:
+      tags:
+        - 代理
+      summary: 审核申请
+      description: 审核申请
+      operationId: e26c5d24c8ee16e7665552a564230e6c
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - id
+                - approval
+              properties:
+                id:
+                  description: 申请ID
+                  type: integer
+                approval:
+                  description: '1:通过 2:驳回'
+                  type: integer
+                reject_reason:
+                  description: 驳回理由
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  '/api/agency/application/:id/info':
+    get:
+      tags:
+        - 代理
+      summary: 代理申请详情
+      description: 代理申请详情
+      operationId: 922672b3e73e2db37a5462c8c11f3c1b
+      parameters:
+        -
+          name: id
+          in: path
+          description: 申请ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/application/invest:
+    post:
+      tags:
+        - 代理
+      summary: 通过首次投资成为代理
+      description: 通过首次投资成为代理
+      operationId: b60b27c96e21127ba247e767a0c699ee
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - level
+                - phone
+                - remit_from
+              properties:
+                name:
+                  description: 代理名称
+                  type: string
+                level:
+                  description: 代理等级
+                  type: integer
+                remit_from:
+                  description: 汇款人
+                  type: string
+                remit_amount:
+                  description: 汇款金额
+                  type: decimal
+                initiator:
+                  description: 是否发起人
+                  type: integer
+                uid:
+                  description: UID
+                  type: integer
+                province:
+                  description: 省ID
+                  type: string
+                city:
+                  description: 市ID
+                  type: string
+                phone:
+                  description: 联系电话
+                  type: string
+                address_name:
+                  description: 收货人
+                  type: string
+                address_phone:
+                  description: 收货电话
+                  type: string
+                address_province:
+                  description: 收货地址，省，汉字
+                  type: string
+                address_city:
+                  description: 收货地址，市，汉字
+                  type: string
+                address_district:
+                  description: 收货地址，区，汉字
+                  type: string
+                address_street:
+                  description: 收货地址，街道，汉字
+                  type: string
+                address_detail:
+                  description: 收货地址，详细地址，汉字
+                  type: string
+                longitude:
+                  description: 经度
+                  type: string
+                latitude:
+                  description: 维度
+                  type: string
+                address_city_id:
+                  description: 收货地址，市ID
+                  type: string
+                licence:
+                  description: 营业执照
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/application/status:
+    get:
+      tags:
+        - 代理
+      summary: 获取代理申请状态
+      description: 获取代理申请状态
+      operationId: e776a345ce4658c8567b5f1347fb7cf0
+      responses:
+        '200':
+          description: successful
+  /api/agency/coin/list:
+    get:
+      tags:
+        - 代理
+      summary: 代理金币列表
+      description: 代理金币列表
+      operationId: 24b795ca280e191bf060772c55af96ac
+      parameters:
+        -
+          name: uid
+          in: query
+          description: UID
+          required: false
+          schema:
+            type: integer
+        -
+          name: flow
+          in: query
+          description: 'IN:入账 OUT:出账'
+          required: false
+          schema:
+            type: string
+        -
+          name: trade_type
+          in: query
+          description: '0:首次投资 1:充值入账 2:购买出账 3:退款冲正 4:积分兑换'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/coin/add:
+    post:
+      tags:
+        - 代理
+      summary: 金币充值
+      description: 金币充值
+      operationId: 9c216ba0fec6adea1cb873029fc4feb8
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - agency_id
+                - amount
+              properties:
+                agency_id:
+                  description: 代理ID
+                  type: integer
+                amount:
+                  description: 金额
+                  type: string
+                remarks:
+                  description: 备注
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/consumer/bind:
+    post:
+      tags:
+        - 代理-消费者
+      summary: 代理绑定消费者
+      description: 代理绑定消费者
+      operationId: 4d063ef2a52c5dca47c6470ba68c1b9c
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - agency_uid
+              properties:
+                agency_uid:
+                  description: 代理UID
+                  type: integer
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/consumer/list:
+    get:
+      tags:
+        - 代理-消费者
+      summary: 代理绑定消费者列表
+      description: 代理绑定消费者列表
+      operationId: 9308f8428287c98e60ef09215b778d2f
+      parameters:
+        -
+          name: uid
+          in: query
+          description: 代理UID
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/agency/consumer/:id/info':
+    get:
+      tags:
+        - 代理-消费者
+      summary: 代理绑定消费者详情
+      description: 代理绑定消费者详情
+      operationId: 15937a23eb9e2ac2fa7c82e8dde2ded8
+      parameters:
+        -
+          name: id
+          in: path
+          description: ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/agency/:id/subs':
+    get:
+      tags:
+        - 代理
+      summary: 下级代理
+      description: 下级代理
+      operationId: 6dfcd188286178aad55a9f49d7c1e792
+      parameters:
+        -
+          name: id
+          in: path
+          description: UID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/agency/:uid/recruit_url':
+    get:
+      tags:
+        - 代理
+      summary: 获取招募代理二维码
+      description: 获取招募代理二维码
+      operationId: b5f52ef3cfdcaf3b901c00220057bf91
+      parameters:
+        -
+          name: uid
+          in: path
+          description: 代理UID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/superior:
+    get:
+      tags:
+        - 代理
+      summary: 我的上级
+      description: 我的上级
+      operationId: d3da3bad74a69779d9465d4437944432
+      responses:
+        '200':
+          description: successful
+  /api/agency/withdraw/info:
+    get:
+      tags:
+        - 代理
+      summary: 获取用户已经填写的提现信息
+      description: 获取用户已经填写的提现信息
+      operationId: 2591e75c0be08f34889622bf2f9c9c21
+      responses:
+        '200':
+          description: successful
+  /api/agency/apply/notes:
+    get:
+      tags:
+        - 代理
+      summary: 获取申请须知
+      description: 获取申请须知
+      operationId: 9309751cd42023408e7d5a2d15f4104f
+      responses:
+        '200':
+          description: successful
+  /api/agency/statistic:
+    get:
+      tags:
+        - 代理
+      summary: 数据统计
+      description: 数据统计
+      operationId: f69bc8dcb129492d79ae25c9ed8f01c5
+      parameters:
+        -
+          name: type
+          in: query
+          description: 'my:我的业绩 team:团队业绩'
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful
+  /api/agency/statistic/list:
+    get:
+      tags:
+        - 代理
+      summary: 数据统计列表
+      description: 数据统计列表
+      operationId: 260e4314e671875cd3b049ec8dc3745f
+      parameters:
+        -
+          name: type
+          in: query
+          description: 'my:我的业绩 team:团队业绩'
+          required: false
+          schema:
+            type: string
+        -
+          name: from
+          in: query
+          description: 开始日期
+          required: false
+          schema:
+            type: string
+        -
+          name: to
+          in: query
+          description: 结束日期
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: successful
+  /api/agency/consumer_url:
+    get:
+      tags:
+        - 代理
+      summary: 获取消费二维码
+      description: 获取消费二维码
+      operationId: 651dbb17c45f7a19d9ceb03c0de2b3f9
+      responses:
+        '200':
+          description: successful
+  /api/agency/recommend/apply:
+    post:
+      tags:
+        - 代理
+      summary: 被推荐人提交推荐申请
+      description: 被推荐人提交推荐申请
+      operationId: a3728adcd414540cc43be51b74f913d7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - uid
+                - recommend_id
+                - name
+                - level
+                - province
+                - city
+                - phone
+              properties:
+                uid:
+                  description: 申请人ID
+                  type: integer
+                recommend_id:
+                  description: 推荐人ID
+                  type: integer
+                name:
+                  description: 代理名称
+                  type: string
+                level:
+                  description: '1,2,3'
+                  type: integer
+                province:
+                  description: 省ID
+                  type: string
+                city:
+                  description: 市ID
+                  type: string
+                phone:
+                  description: 电话
+                  type: string
+                address_name:
+                  description: 收货人
+                  type: string
+                address_phone:
+                  description: 收货电话
+                  type: string
+                address_province:
+                  description: 收货地址，省，汉字
+                  type: string
+                address_city:
+                  description: 收货地址，市，汉字
+                  type: string
+                address_district:
+                  description: 收货地址，区，汉字
+                  type: string
+                address_street:
+                  description: 收货地址，街道，汉字
+                  type: string
+                address_detail:
+                  description: 收货地址，详细地址，汉字
+                  type: string
+                longitude:
+                  description: 经度
+                  type: string
+                latitude:
+                  description: 维度
+                  type: string
+                address_city_id:
+                  description: 收货地址，市ID
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/recommend/list:
+    get:
+      tags:
+        - 代理
+      summary: 推荐申请列表
+      description: 推荐申请列表
+      operationId: 63b17befc88ec0e249efb42ebfbf05b6
+      parameters:
+        -
+          name: status
+          in: query
+          description: '0:待审核1:已通过2:驳回'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/recommend/approve:
+    post:
+      tags:
+        - 代理
+      summary: 财务审核推荐
+      description: 财务审核推荐
+      operationId: 3670f8b98506d53cb2fb86905639096f
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - status
+                - id
+              properties:
+                status:
+                  description: '1:已通过2:驳回'
+                  type: integer
+                id:
+                  description: 申请的ID
+                  type: integer
+                reject_reason:
+                  description: 驳回理由
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/recommend/my:
+    get:
+      tags:
+        - 代理
+      summary: 我的推荐
+      description: 我的推荐
+      operationId: d8d84b3bc62d9f343dfb715c7d64ac61
+      parameters:
+        -
+          name: uid
+          in: query
+          description: 推荐人的UID
+          required: true
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/to_coin:
+    post:
+      tags:
+        - 积分
+      summary: 积分转金币
+      description: 积分转金币
+      operationId: df796b6da7622fb5743d1883e2b2742a
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - score
+              properties:
+                score:
+                  description: 积分额
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/withdraw:
+    post:
+      tags:
+        - 积分
+      summary: 积分提现
+      description: 积分提现
+      operationId: 1686a82d4df2a7bbe0edd47f3be6b66c
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - score
+                - invoice
+                - account
+                - licence
+                - bank_name
+              properties:
+                score:
+                  description: 积分额
+                  type: string
+                invoice:
+                  description: 发票附件地址
+                  type: string
+                account:
+                  description: 收款账户
+                  type: string
+                bank:
+                  description: 收款银行
+                  type: string
+                bank_name:
+                  description: 详细支行
+                  type: string
+                licence:
+                  description: 营业执照地址
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/withdraw/list:
+    get:
+      tags:
+        - 积分
+      summary: 积分提现-提现记录
+      description: 积分提现-提现记录
+      operationId: 134b6193f7904e9306456d333ece0b99
+      parameters:
+        -
+          name: status
+          in: query
+          description: '0:待审核 1:通过 2:未通过'
+          required: false
+          schema:
+            type: integer
+        -
+          name: uid
+          in: query
+          description: UID
+          required: false
+          schema:
+            type: integer
+        -
+          name: is_paid
+          in: query
+          description: '0:未打款 1:已打款'
+          required: false
+          schema:
+            type: integer
+        -
+          name: is_finish
+          in: query
+          description: '1:已完成，或留空'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/withdraw/approve:
+    post:
+      tags:
+        - 积分
+      summary: 积分提现-审核
+      description: 积分提现-审核
+      operationId: ca88a36f4147c0d7837fcd2172aba2c9
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - id
+                - status
+              properties:
+                id:
+                  description: ID
+                  type: integer
+                status:
+                  description: '1:通过 2:未通过'
+                  type: integer
+                reject_reason:
+                  description: 驳回理由
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/withdraw/pay:
+    post:
+      tags:
+        - 积分
+      summary: 积分提现-支付
+      description: 积分提现-支付
+      operationId: 85a7a39211211641ed8dba48d7132d3f
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - id
+                - paid_time
+              properties:
+                id:
+                  description: ID
+                  type: integer
+                paid_time:
+                  description: 支付时间
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/agency/score/scoreList:
+    get:
+      tags:
+        - 积分
+      summary: 积分列表
+      description: 积分列表
+      operationId: a7f2e9dc5e9df4c1d075639d34d9fa0b
+      parameters:
+        -
+          name: uid
+          in: query
+          description: UID
+          required: false
+          schema:
+            type: integer
+        -
+          name: flow
+          in: query
+          description: 'IN:入账 OUT:出账'
+          required: false
+          schema:
+            type: string
+        -
+          name: type
+          in: query
+          description: '1:销售 2:推荐奖励 3:转换为金币 4:提现'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/finance/distribution/product/:id':
+    get:
+      tags:
+        - 财务端小程序
+      summary: 获取配货产品信息
+      description: 获取配货产品信息
+      operationId: de05b2a69ca9f9dec85b3fbd02ed0eb8
+      parameters:
+        -
+          name: id
+          in: path
+          description: '配货申请 id'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/finance/distribution/confirm/:id':
+    get:
+      tags:
+        - 财务端小程序
+      summary: 确认配货
+      description: 确认配货
+      operationId: 526fcfd0446975ce2a74b90657589ac5
+      parameters:
+        -
+          name: id
+          in: path
+          description: '配货申请 id'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/products/multiadd:
+    post:
+      tags:
+        - 补货
+      summary: 多商品选择下单
+      description: 多商品选择下单
+      operationId: 51841b53ef370c5aa4af74434286ba13
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - product_id
+                - cart_num
+                - unique_id
+              properties:
+                product_id:
+                  description: 商品ID
+                  type: integer
+                cart_num:
+                  description: 数量
+                  type: integer
+                unique_id:
+                  description: skuID
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful
+  /api/share/record/list:
+    get:
+      tags:
+        - 分润
+      summary: 全部分润记录
+      description: 全部分润记录
+      operationId: b05d917ca163b922a62b2dbfe30aadbc
+      parameters:
+        -
+          name: withdraw
+          in: query
+          description: '0:未提现1:已提现'
+          required: false
+          schema:
+            type: integer
+        -
+          name: level
+          in: query
+          description: 参与分润的用户代理等级
+          required: false
+          schema:
+            type: integer
+        -
+          name: order_id
+          in: query
+          description: 购买订单模糊查询
+          required: false
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/share/record/personal:
+    get:
+      tags:
+        - 分润
+      summary: 个人分润记录
+      description: 个人分润记录
+      operationId: b3c5916e5dd4532b3e9035dd13375509
+      parameters:
+        -
+          name: withdraw
+          in: query
+          description: '0:未提现1:已提现'
+          required: false
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          description: 分页
+          required: false
+          schema:
+            type: integer
+        -
+          name: limit
+          in: query
+          description: 页数
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/report/referral/:uid':
+    get:
+      tags:
+        - 业绩统计
+      summary: 成功推广数量
+      description: 成功推广数量
+      operationId: 4e89d68a083f05077271df621119cde4
+      parameters:
+        -
+          name: uid
+          in: path
+          description: 用户id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/report/direct_performance/:uid':
+    get:
+      tags:
+        - 业绩统计
+      summary: 直属当月业绩
+      description: 直属当月业绩
+      operationId: e9e7b54ad8698729d22bcc172f70fa8a
+      parameters:
+        -
+          name: uid
+          in: path
+          description: 用户id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  '/api/report/team_performance/:uid':
+    get:
+      tags:
+        - 业绩统计
+      summary: 团队当月业绩
+      description: 团队当月业绩
+      operationId: c95edc299db609108a5d1da7ff2261a5
+      parameters:
+        -
+          name: uid
+          in: path
+          description: '用户 id'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: successful
+  /api/user/update_phone:
+    post:
+      tags:
+        - 用户
+      summary: 更新用户手机号
+      description: 更新用户手机号
+      operationId: 7059fe9ed37058170c66371ffeb24a91
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - uid
+                - real_name
+                - phone
+              properties:
+                uid:
+                  description: UID
+                  type: integer
+                real_name:
+                  description: 真实姓名
+                  type: string
+                phone:
+                  description: 电话
+                  type: string
+              type: object
+      responses:
+        '200':
+          description: successful

@@ -1,0 +1,42 @@
+<?php
+
+
+namespace app\model\product\product;
+
+use app\model\product\category\StoreProductCategory;
+use crmeb\traits\ModelTrait;
+use think\Model;
+
+/**
+ *  商品分类关联Model
+ * Class StoreProductCate
+ * @package app\model\product\product
+ */
+class StoreProductCate extends Model
+{
+    use ModelTrait;
+
+    /**
+     * 数据表主键
+     * @var string
+     */
+    protected $pk = 'id';
+
+    /**
+     * 模型名称
+     * @var string
+     */
+    protected $name = 'store_product_cate';
+
+    /**
+     * 一对一关联获取分类名称
+     * @return \think\model\relation\HasOne
+     */
+    public function cateName()
+    {
+        return $this->hasOne(StoreProductCategory::class, 'id', 'cate_id')->bind([
+            'cate_name' => 'cate_name'
+        ]);
+    }
+
+}

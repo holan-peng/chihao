@@ -1,0 +1,42 @@
+<?php
+
+declare (strict_types=1);
+
+namespace app\dao\user\group;
+
+use app\dao\BaseDao;
+use app\model\user\group\UserGroup;
+
+/**
+ * 用户分组
+ * Class UserGroupDao
+ * @package app\dao\user\group
+ */
+class UserGroupDao extends BaseDao
+{
+
+    /**
+     * 设置模型
+     * @return string
+     */
+    protected function setModel(): string
+    {
+        return UserGroup::class;
+    }
+
+    /**
+     * 获取列表
+     * @param array $where
+     * @param string $field
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     */
+    public function getList(array $where = [], string $field = '*', int $page = 0, int $limit = 0)
+    {
+        return $this->search($where)->field($field)->when($page, function ($query) use ($page, $limit) {
+            $query->page($page, $limit);
+        })->order('id desc')->select()->toArray();
+    }
+}

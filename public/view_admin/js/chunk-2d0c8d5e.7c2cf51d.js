@@ -1,0 +1,1 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([["chunk-2d0c8d5e"],{5728:function(e,n,t){"use strict";t.r(n);var c={name:"product"},u=t("2877"),a=Object(u.a)(c,(function(){var e=this.$createElement;return(this._self._c||e)("div")}),[],!1,null,"de7224ba",null);n.default=a.exports}}]);
